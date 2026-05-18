@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Martin's Future Path Quest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="nav-shell">
+    <a class="brand" href="#home" aria-label="Martin's Future Path Quest home">
+      <span class="brand-mark">M</span>
+      <span>Future Path Quest</span>
+    </a>
+    <nav class="section-nav" aria-label="Presentation sections">
+      <button class="nav-chip" type="button" data-target="characters">Characters</button>
+      <button class="nav-chip" type="button" data-target="simulator">Simulator</button>
+      <button class="nav-chip" type="button" data-target="robotics">Robotics</button>
+      <button class="nav-chip" type="button" data-target="power-city">Power City</button>
+      <button class="nav-chip" type="button" data-target="progression">Levels</button>
+      <button class="nav-chip" type="button" data-target="powers">Powers</button>
+      <button class="nav-chip active" type="button" data-target="worlds">Worlds</button>
+      <button class="nav-chip" type="button" data-target="missions">Missions</button>
+      <button class="nav-chip" type="button" data-target="jobs">Jobs</button>
+      <button class="nav-chip" type="button" data-target="ai">AI</button>
+      <button class="nav-chip" type="button" data-target="fit">Fit</button>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero panel" data-section="intro">
+      <div class="hero-copy">
+        <p class="kicker">Made for Martin, age 12</p>
+        <h1>Choose Your Future Character Path</h1>
+        <p class="hero-text">
+          Two NYC tech high schools. Two different worlds. No pressure, no perfect-student energy.
+          Just a clearer picture of what each path could feel like.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn" type="button" data-target="worlds">
+            <span class="btn-icon">▶</span>
+            Start Quest
+          </button>
+          <button class="ghost-btn" type="button" data-target="confidence">
+            <span class="btn-icon">♡</span>
+            Final Save Point
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="Animated future path scene">
+        <div class="portal gateway-portal">
+          <span class="portal-label">Gateway</span>
+          <div class="screen-stack">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="avatar-card">
+          <div class="avatar-core">M</div>
+          <p>Level 12 Explorer</p>
+          <strong>Curious beats perfect.</strong>
+        </div>
+        <div class="portal energy-portal">
+          <span class="portal-label">Energy Tech</span>
+          <div class="bot">
+            <i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="characters" class="panel reveal">
+      <div class="section-copy compact">
+        <p class="kicker">Character Select</p>
+        <h2>Choose Your Future Character</h2>
+        <p>Pick a class. The story changes based on what feels fun to build.</p>
+      </div>
+      <div class="character-grid" id="characterGrid"></div>
+      <div class="character-lore" id="characterLore" aria-live="polite"></div>
+    </section>
+
+    <section id="simulator" class="panel reveal">
+      <div class="section-copy compact">
+        <p class="kicker">Future Simulator</p>
+        <h2>Unlock A Future Storyline</h2>
+        <p>Tap a class. The day, builds, companies, and future loot change.</p>
+      </div>
+      <div class="simulator-shell">
+        <div class="class-select" id="simulatorTabs" aria-label="Future simulator character classes"></div>
+        <div class="simulator-display">
+          <div class="story-card">
+            <span class="sim-chip">School Day</span>
+            <h3 id="simDayTitle"></h3>
+            <p id="simDayText"></p>
+          </div>
+          <div class="story-card">
+            <span class="sim-chip">Build Menu</span>
+            <h3>Things You Could Create</h3>
+            <div class="sim-list" id="simBuilds"></div>
+          </div>
+          <div class="story-card">
+            <span class="sim-chip">Job Unlocks</span>
+            <h3>Future Paths</h3>
+            <div class="sim-list" id="simJobs"></div>
+          </div>
+          <div class="story-card">
+            <span class="sim-chip">Real-World Map</span>
+            <h3>Real Places Using This</h3>
+            <div class="company-grid" id="simCompanies"></div>
+          </div>
+          <div class="story-card salary-story">
+            <span class="sim-chip">Salary XP</span>
+            <h3 id="simSalaryTitle"></h3>
+            <div class="xp-track" aria-hidden="true">
+              <span id="simSalaryBar"></span>
+            </div>
+            <p id="simSalaryText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="robotics" class="panel robotics-section reveal">
+      <div class="section-copy compact">
+        <p class="kicker">Robotics Command Deck</p>
+        <h2>Turn Game Control Into Real Machines</h2>
+        <p>Robotics is where code, AI, movement, and gamer instincts turn into machines.</p>
+      </div>
+      <div class="robotics-stage">
+        <div class="mech-core" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="robotics-loadout">
+          <article>
+            <h3>Buildable Tech</h3>
+            <div class="robot-chip-grid">
+              <span>robot arms</span>
+              <span>mini battle bots</span>
+              <span>smart drones</span>
+              <span>AI-controlled robots</span>
+              <span>auto-moving machines</span>
+              <span>smart cars</span>
+              <span>moving machines</span>
+              <span>robot competitions</span>
+            </div>
+          </article>
+          <article>
+            <h3>Gateway Robot Role</h3>
+            <p>AI brains, code controls, game logic, and robot commands.</p>
+          </article>
+          <article>
+            <h3>Energy Tech Robot Role</h3>
+            <p>Real machines, motors, electricity, and robots you can touch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="power-city" class="panel city-power-section reveal">
+      <div class="section-copy compact">
+        <p class="kicker">Power The City</p>
+        <h2>Run Future New York</h2>
+        <p>Some builders keep the whole city alive: lights, trains, robots, towers, screens, and backup power.</p>
+      </div>
+      <div class="city-command">
+        <div class="city-map" aria-hidden="true">
+          <span class="grid-node node-a"></span>
+          <span class="grid-node node-b"></span>
+          <span class="grid-node node-c"></span>
+          <span class="grid-node node-d"></span>
+          <span class="grid-line line-a"></span>
+          <span class="grid-line line-b"></span>
+          <span class="grid-line line-c"></span>
+        </div>
+        <div class="city-panel">
+          <span class="sim-chip">City Power Engineer</span>
+          <h3>Keep The Future City Alive</h3>
+          <p>Control power, smart city maps, backup lights, and huge machines, like the hidden command room under a sci-fi city.</p>
+          <div class="ability-grid">
+            <span>Grid Control</span>
+            <span>Backup Power</span>
+            <span>Smart Power Maps</span>
+            <span>Robot Charging</span>
+            <span>City Logic</span>
+            <span>Electric Shields</span>
+          </div>
+        </div>
+      </div>
+      <div class="city-mission-grid">
+        <article>
+          <h3>Storm Recovery</h3>
+          <p>Restore power routes when the city gets hit and the lights need to come back.</p>
+        </article>
+        <article>
+          <h3>Train Power</h3>
+          <p>Keep electric trains moving through NYC.</p>
+        </article>
+        <article>
+          <h3>Smart Buildings</h3>
+          <p>Power giant buildings, elevators, sensors, servers, and lights.</p>
+        </article>
+        <article>
+          <h3>Robot Charging Grid</h3>
+          <p>Build charging routes for robots, drones, smart cars, and moving machines.</p>
+        </article>
+      </div>
+      <div class="inspiration-strip">
+        <span>Con Edison</span>
+        <span>NYC power maps</span>
+        <span>electric trains</span>
+        <span>smart buildings</span>
+        <span>clean energy</span>
+        <span>Tesla-style tech</span>
+        <span>blackout backup power</span>
+        <span>future smart cities</span>
+      </div>
+    </section>
+
+    <section id="progression" class="panel reveal">
+      <div class="section-copy compact">
+        <p class="kicker">Level Up System</p>
+        <h2>Unlock Skills Like A Game</h2>
+        <p>Tech is not one giant hard thing. It is small unlocks that stack up over time.</p>
+      </div>
+      <div class="level-track" aria-label="Game-style skill progression">
+        <article class="level-card">
+          <span>Level 1</span>
+          <h3>Try</h3>
+          <p>Make one tiny thing: a button, a map, a robot wheel, a logo, a short edit.</p>
+        </article>
+        <article class="level-card">
+          <span>Level 2</span>
+          <h3>Remix</h3>
+          <p>Change colors, speed, music, controls, skin, lighting, or the rules.</p>
+        </article>
+        <article class="level-card">
+          <span>Level 3</span>
+          <h3>Debug</h3>
+          <p>Something breaks. You figure out one clue. That is not failure. That is the game.</p>
+        </article>
+        <article class="level-card">
+          <span>Level 4</span>
+          <h3>Ship</h3>
+          <p>Show it to one person. Get one idea. Upgrade it.</p>
+        </article>
+      </div>
+      <div class="badge-row">
+        <span>First Build</span>
+        <span>Bug Hunter</span>
+        <span>Team Player</span>
+        <span>AI Pilot</span>
+        <span>Robot Tuner</span>
+      </div>
+    </section>
+
+    <section id="powers" class="panel reveal">
+      <div class="section-copy compact">
+        <p class="kicker">Hidden Power Map</p>
+        <h2>Skills Already Loading</h2>
+        <p>Some powers look like “just playing” before they turn into building.</p>
+      </div>
+      <div class="power-map">
+        <article>
+          <span class="power-node">01</span>
+          <h3>Pattern Scan</h3>
+          <p>Spotting what repeats, what changes, and where the next move might be.</p>
+          <strong>Unlocks: fast pattern recognition</strong>
+        </article>
+        <article>
+          <span class="power-node">02</span>
+          <h3>System Vision</h3>
+          <p>Seeing how maps, rewards, rules, upgrades, and players all connect.</p>
+          <strong>Unlocks: seeing how systems work</strong>
+        </article>
+        <article>
+          <span class="power-node">03</span>
+          <h3>3D Map Sense</h3>
+          <p>Reading space, angles, distance, hiding spots, routes, and movement.</p>
+          <strong>Unlocks: 3D space sense</strong>
+        </article>
+        <article>
+          <span class="power-node">04</span>
+          <h3>Remix Spark</h3>
+          <p>Changing skins, rules, layouts, edits, sounds, and styles into something new.</p>
+          <strong>Unlocks: creativity</strong>
+        </article>
+        <article>
+          <span class="power-node">05</span>
+          <h3>Respawn Mode</h3>
+          <p>Trying again after a failed level, changing strategy, finding a better path.</p>
+          <strong>Unlocks: comeback power</strong>
+        </article>
+        <article>
+          <span class="power-node">06</span>
+          <h3>Squad Radar</h3>
+          <p>Knowing when to lead, support, share resources, or cover a teammate.</p>
+          <strong>Unlocks: multiplayer teamwork</strong>
+        </article>
+        <article>
+          <span class="power-node">07</span>
+          <h3>Strategy Builder</h3>
+          <p>Testing loadouts, timing, routes, upgrades, and backup plans.</p>
+          <strong>Unlocks: strategy</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="worlds" class="panel world-section reveal">
+      <div class="section-copy compact">
+        <p class="kicker">Two Future Worlds</p>
+        <h2>Which Future Base Would You Join?</h2>
+        <p>Same player. Two powerful bases. One builds screen worlds. One powers real machines.</p>
+      </div>
+      <div class="world-base-grid" id="worldBaseGrid">
+        <button class="base-card gateway-base active" type="button" data-world="gateway">
+          <span class="base-location">Manhattan HQ</span>
+          <span class="base-icon">⌘</span>
+          <strong>Urban Assembly Gateway School for Technology</strong>
+          <em>Digital Creator Base</em>
+          <span class="base-atmosphere">Cyberpunk screens, AI assistants, app studio, gaming setup</span>
+        </button>
+        <button class="base-card energy-base" type="button" data-world="energy">
+          <span class="base-location">Queens HQ</span>
+          <span class="base-icon">⚡</span>
+          <strong>Energy Tech High School</strong>
+          <em>Machine Systems Base</em>
+          <span class="base-atmosphere">Robotics lab, glowing machines, energy control center</span>
+        </button>
+      </div>
+      <div class="world-console" id="worldConsole" aria-live="polite">
+        <div class="world-visual" id="worldVisual" aria-hidden="true"></div>
+        <div class="world-story">
+          <span class="sim-chip" id="worldTheme"></span>
+          <h3 id="worldTitle"></h3>
+          <p id="worldDescription"></p>
+          <div class="world-columns">
+            <div>
+              <h4>Base Missions</h4>
+              <div class="world-list" id="worldMissions"></div>
+            </div>
+            <div>
+              <h4>Careers Unlocked</h4>
+              <div class="world-list" id="worldCareers"></div>
+            </div>
+          </div>
+          <div class="world-equalizer">
+            <span id="worldValueOne"></span>
+            <span id="worldValueTwo"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="missions" class="panel reveal">
+      <div class="section-copy compact">
+        <p class="kicker">Section 2</p>
+        <h2>What Would Martin Actually Do?</h2>
+        <p>More like quests, builds, tests, fixes, upgrades, and team missions.</p>
+      </div>
+      <div class="mission-console">
+        <div class="mission-tabs" role="tablist" aria-label="School missions">
+          <button class="mission-tab active" type="button" data-path="gateway">Gateway Missions</button>
+          <button class="mission-tab" type="button" data-path="energy">Energy Tech Missions</button>
+        </div>
+        <div class="mission-screen" id="missionScreen" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="jobs" class="panel reveal">
+      <div class="section-copy compact">
+        <p class="kicker">Section 3</p>
+        <h2>Future Jobs, Simple Version</h2>
+        <p>A loot table of what tech skills can become later.</p>
+      </div>
+      <div class="career-grid" id="careerGrid"></div>
+    </section>
+
+    <section id="ai" class="panel ai-section reveal">
+      <div class="section-copy">
+        <p class="kicker">Section 4</p>
+        <h2>AI Is Not Cheating</h2>
+        <p>
+          Copying and pretending is cheating. Using a tool to build, test, remix, and improve your own idea is creation.
+        </p>
+      </div>
+      <div class="ai-lab">
+        <div class="jarvis-orb" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="ai-cards">
+          <button class="ai-card active" type="button" data-ai="assistant">AI is an assistant</button>
+          <button class="ai-card" type="button" data-ai="speed">AI speeds up drafts</button>
+          <button class="ai-card" type="button" data-ai="creator">AI still needs your brain</button>
+        </div>
+        <p id="aiMessage" class="ai-message"></p>
+      </div>
+    </section>
+
+    <section id="fit" class="panel reveal">
+      <div class="section-copy compact">
+        <p class="kicker">Section 5</p>
+        <h2>Which School Personality Fits You?</h2>
+        <p>Move the sliders. No wrong answer. Just see what gives Martin energy.</p>
+      </div>
+      <div class="fit-builder">
+        <div class="slider-stack">
+          <label>
+            <span>Creative digital stuff</span>
+            <input type="range" min="0" max="100" value="68" data-fit="creative">
+          </label>
+          <label>
+            <span>Building real machines</span>
+            <input type="range" min="0" max="100" value="45" data-fit="building">
+          </label>
+          <label>
+            <span>Games, apps, YouTube, AI</span>
+            <input type="range" min="0" max="100" value="74" data-fit="digital">
+          </label>
+          <label>
+            <span>Robots, power, smart cities</span>
+            <input type="range" min="0" max="100" value="52" data-fit="systems">
+          </label>
+        </div>
+        <div class="fit-result">
+          <p class="result-label">Current vibe</p>
+          <h3 id="fitTitle">Gateway is slightly glowing</h3>
+          <p id="fitText">Martin may enjoy a path where coding, apps, animation, and AI feel connected to creative ideas.</p>
+          <div class="meter" aria-hidden="true">
+            <span id="gatewayMeter"></span>
+            <span id="energyMeter"></span>
+          </div>
+          <div class="meter-labels">
+            <span>Gateway</span>
+            <span>Energy Tech</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="confidence" class="panel final-panel reveal">
+      <p class="kicker">Final Save Point</p>
+      <h2>Future File Created</h2>
+      <p class="confidence-lede">The screen is not asking for a final answer. It is showing that the next door exists.</p>
+      <div class="save-screen">
+        <div class="save-avatar">M</div>
+        <div>
+          <p>Player status</p>
+          <h3>Explorer class active</h3>
+          <div class="save-bars">
+            <span style="--fill: 78%"><i>Curiosity</i></span>
+            <span style="--fill: 64%"><i>Builder Energy</i></span>
+            <span style="--fill: 72%"><i>Comeback Power</i></span>
+          </div>
+        </div>
+      </div>
+      <div class="message-grid quiet-grid">
+        <article>
+          <span>Hidden Quest</span>
+          <p>Some creators start as players who keep asking, “How did they make that?”</p>
+        </article>
+        <article>
+          <span>Alternate Route</span>
+          <p>Some brains need motion, meaning, and a mission before the lights turn on.</p>
+        </article>
+        <article>
+          <span>Next Unlock</span>
+          <p>One small build can change the map more than one perfect report card.</p>
+        </article>
+      </div>
+      <div class="closing-card">
+        <p>New mission available</p>
+        <strong>Open one door. Test one power. Upgrade later.</strong>
+      </div>
+    </section>
+
+    <section class="sources panel reveal" aria-label="Sources">
+      <h2>Sources Used</h2>
+      <p>
+        School details and pay examples were checked against official school pages and BLS career data.
+      </p>
+      <div class="source-links">
+        <a href="https://www.theuagway.org/" target="_blank" rel="noreferrer">UA Gateway</a>
+        <a href="https://www.energytechschool.org/" target="_blank" rel="noreferrer">Energy Tech</a>
+        <a href="https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm" target="_blank" rel="noreferrer">BLS Software</a>
+        <a href="https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm" target="_blank" rel="noreferrer">BLS Engineering</a>
+        <a href="https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm" target="_blank" rel="noreferrer">BLS Cybersecurity</a>
+        <a href="https://www.coned.com/en" target="_blank" rel="noreferrer">Con Edison</a>
+        <a href="https://www.coned.com/en/our-energy-future/our-energy-vision/where-we-are-going/smart-meters/faq" target="_blank" rel="noreferrer">Con Edison Smart Grid</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
